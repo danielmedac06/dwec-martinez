@@ -40,17 +40,30 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+const btnPropiedad = document.querySelector("#btnPropiedad");
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+btnPropiedad.onclick = () => {
+  anotar1("propiedad onclick", "primer manejador");
+};
+btnPropiedad.onclick = () => {
+  anotar1("propiedad onclick", "segundo manejador");
+};
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+const btnListener = document.querySelector("#btnListener");
 
-// Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "primer manejador");
+});
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "segundo manejador");
+});
+
+document.querySelector("#btnUnaVez").addEventListener("click", (e) => {
+  anotar1("addEventListener once", "este botón solo responde una vez");
+  console.log("Ejercicio 1 · target:", e.target, "currentTarget:", e.currentTarget);
+  e.currentTarget.textContent = "Ya no responde";
+});
+
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
