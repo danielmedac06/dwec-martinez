@@ -68,8 +68,7 @@ function limpiarRegistro1() {
   registro1.textContent = "";
 }
 
-// TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
-
+document.querySelector("#limpiar1").addEventListener("click", limpiarRegistro1);
 
 // ============================================================
 // Ejercicio 2 · Teclado
@@ -85,17 +84,44 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key;
+  codigo.textContent = e.composed;
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
+  marcar(document.querySelector("#mayus"), e.shiftKey);
+  marcar(document.querySelector("#ctrl"), e.ctrlKey);
+  marcar(document.querySelector("#alt"), e.altKey);
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
+  console.log(`Ejercicio 2 · key: ${e.key}; code: ${e.code}`);
+});
 
+document.querySelector("#soloCifras").addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && !/^[0-9]$/.test(e.key) && !e.ctrlKey) {
+    e.preventDefault();
+    document.querySelector("#aviso2").textContent =
+      `«${e.key}» no es una cifra: no se escribe.`;
+  } else {
+    document.querySelector("#aviso2").textContent = "";
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+   if (e.key === "Escape") {
+    limpiarRegistro1();
+    registro3.textContent = "";
+    ultimoEvento = null;
+
+    teclas.value = "";
+    tecla.textContent = "–";
+    codigo.textContent = "–";
+
+    marcar(document.querySelector("#mayus"), false);
+    marcar(document.querySelector("#ctrl"), false);
+    marcar(document.querySelector("#alt"), false);
+
+    console.log("Atajo Escape · registros y teclado limpiados");
+  }
+});
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
