@@ -1,59 +1,88 @@
 # Tarea 9 · Laboratorio de eventos
+Daniel Martínez Ferreras · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+## Descripción
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
+En esta carpeta se encuentra la tarea 9 de DWEC, llamada Laboratorio de eventos. En ella se trabajan diferentes formas de gestionar eventos con JavaScript, como los eventos de ratón, teclado, captura, burbujeo y delegación. También se utilizan expresiones regulares para validar datos y cookies para guardar las preferencias del usuario.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+Para ejecutar la página, hay que abrir la carpeta en Visual Studio Code, iniciar Live Server pulsando **Go Live** y abrir la página en el navegador. Se recomienda tener abierta la consola del navegador (F12) para comprobar los mensajes de cada ejercicio.
 
 ## Capturas
 
 ### a) La página recién cargada
 
-<img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
+![Página recién cargada](capturas/a-pagina.png)
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+Al abrir la página aparecen las seis tarjetas correspondientes a los ejercicios de la tarea. En la parte superior se muestra el nombre del alumno y el título Laboratorio de eventos. Los ejercicios permiten probar los diferentes eventos de JavaScript. En el ejercicio 6 aparecen las preferencias iniciales, sin cookies guardadas.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
-<img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
+![Ejercicios 1 y 2](capturas/b-ej1-ej2.png)
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+En el ejercicio 1 se comparan tres formas de gestionar eventos: el atributo `onclick`, la propiedad `.onclick` y `addEventListener()`.
+
+Con `.onclick` solamente aparece una línea porque al asignar un segundo manejador se sustituye el primero. En cambio, con `addEventListener()` se pueden añadir varios manejadores al mismo evento y todos se ejecutan.
+
+El botón «Solo una vez» utiliza `{ once: true }`, por lo que su evento solamente se ejecuta una vez.
+
+En el ejercicio 2 se trabaja con el teclado. `e.key` muestra el carácter o nombre de la tecla pulsada, mientras que `e.code` identifica la posición física de la tecla en el teclado.
+
+También se utiliza `preventDefault()` para impedir que se escriban letras u otros caracteres que no sean cifras en el campo del código postal. Las teclas especiales siguen funcionando.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
-<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
+![Ejercicios 3 y 4](capturas/c-ej3-ej4.png)
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+En el ejercicio 3 se comprueba cómo funcionan las fases de captura y burbujeo. Al pulsar en la caja interior, el evento pasa primero por las cajas exteriores durante la captura y después vuelve desde la interior hacia las exteriores durante el burbujeo.
+
+`e.target` indica el elemento donde se ha producido originalmente el clic, mientras que `e.currentTarget` indica el elemento que está ejecutando el manejador en ese momento.
+
+Con `stopPropagation()` se detiene la propagación del evento al llegar a la caja del medio.
+
+En el ejercicio 4 se utiliza la delegación de eventos. En lugar de añadir un evento a cada idea, se añade un único manejador a la lista completa. De esta manera, las ideas nuevas también responden a los clics sin necesidad de asignarles eventos individualmente.
+
+Se pueden tachar las ideas para marcarlas como realizadas o eliminarlas con el botón correspondiente.
 
 ### d) Ejercicio 5: expresiones regulares
 
-<img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
+![Ejercicio 5](capturas/d-ej5-regex.png)
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+En este ejercicio se utilizan expresiones regulares para comprobar diferentes formatos de datos:
+
+- **DNI:** ocho cifras seguidas de una letra.
+- **Código postal:** cinco cifras, empezando por un número de provincia entre 01 y 52.
+- **Teléfono:** nueve cifras y comenzando por 6, 7, 8 o 9.
+- **Matrícula:** cuatro cifras y tres consonantes.
+- **Correo electrónico:** texto, una arroba, un dominio y una extensión de al menos dos letras.
+
+Los campos se muestran en verde cuando el formato es correcto y en rojo cuando es incorrecto.
+
+Los símbolos `^` y `$` sirven para indicar el principio y el final del texto. Así se comprueba que todo el contenido cumple el formato y no solamente una parte.
+
+También se utiliza `match()` para contar los teléfonos encontrados y `replace()` para ocultarlos mediante asteriscos. La letra `g` de la expresión regular permite encontrar y sustituir todas las coincidencias. Si se elimina, solamente se sustituye la primera.
 
 ### e) Ejercicio 6: preferencias en cookies
 
-<img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
+![Ejercicio 6](capturas/e-ej6-cookies.png)
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+En el último ejercicio se utilizan cookies para guardar el nombre del usuario y su preferencia de tema claro u oscuro.
+
+Al guardar las preferencias, se crean dos cookies llamadas `nombre` y `tema`. Después, al recargar la página, JavaScript lee las cookies y recupera los datos guardados para mostrar el saludo y aplicar el tema seleccionado.
+
+En `document.cookie` se pueden consultar las cookies almacenadas.
+
+Los atributos utilizados son:
+
+- `max-age`: establece cuánto tiempo dura la cookie, en este caso 30 días.
+- `path=/`: permite que la cookie esté disponible en toda la página.
+- `SameSite=Lax`: establece una política de envío de cookies para reducir ciertos riesgos en solicitudes entre sitios.
+
+Para borrar las cookies se utiliza `max-age=0`. También se puede pulsar el botón «Borrar cookies» para eliminar las preferencias guardadas.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
-
-## Fuentes
-
-- [Título de la página](https://enlace-a-la-fuente)
+Con esta tarea he aprendido cómo funcionan los eventos en JavaScript y las diferentes formas de utilizarlos. El burbujeo permite que un evento suba desde el elemento donde se produce hasta sus elementos superiores, y gracias a esto podemos utilizar la delegación de eventos. La delegación es útil porque permite controlar muchos elementos con un único manejador, incluso los que se crean después. También he aprendido a utilizar expresiones regulares para validar datos, aunque esta comprobación en el navegador no es suficiente por sí sola y también debería realizarse en el servidor. Por último, he aprendido a guardar preferencias con cookies. Guardaría datos sencillos, como el nombre o el tema elegido, pero nunca contraseñas, datos bancarios ni información personal sensible.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He utilizado la Inteligencia Artificial como herramienta de apoyo para completar y comprobar errores en el código JavaScript de los seis ejercicios. También me ha ayudado a comprender algunos conceptos, como los eventos, la delegación, las expresiones regulares y las cookies. 
