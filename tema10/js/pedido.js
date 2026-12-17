@@ -32,13 +32,9 @@ export class Pedido {
   // Ejercicio 3 · Observador
   // ============================================================
 
-suscribir(observador) {
-  this.observadores.push(observador);
-}
+  suscribir(observador) {
+        this.observadores.push(observador);
 
-notificar() {
-  this.observadores.forEach((observador) => observador(this));
-}
   }
 
   notificar() {
