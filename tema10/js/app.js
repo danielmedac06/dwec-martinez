@@ -17,6 +17,7 @@
 
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
+import { pintarPedido, pintarContador, anotar } from "./vista.js";
 import {
   pintarPedido,
   pintarContador,
@@ -33,6 +34,7 @@ pedido.suscribir(pintarPedido);
 pedido.suscribir(pintarContador);
 pedido.suscribir(anotar);
 pedido.suscribir(firmar);
+
 
 
 // ============================================================
