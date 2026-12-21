@@ -163,18 +163,46 @@ $(function () {
   // Bloque 4 · Preguntas frecuentes  (ejercicio 4)
   // ----------------------------------------------------------
   // TODO: on("click") en las .pregunta:
-  //   - ¿estaba abierta? Mira su atributo aria-expanded con .attr()
-  //   - todas las preguntas: aria-expanded "false" y su .signo con "+" (.find())
-  //   - todas las respuestas: .slideUp()
-  //   - si no estaba abierta: la suya, aria-expanded "true" y "−", y su respuesta con .next() y .slideDown()
+ $(".pregunta").on("click", function () {
 
+    const abierta = $(this).attr("aria-expanded") === "true";
+
+    $(".pregunta")
+      .attr("aria-expanded", "false")
+      .find(".signo")
+      .text("+");
+
+    $(".respuesta").slideUp();
+
+    if (!abierta) {
+
+      $(this).attr("aria-expanded", "true");
+
+      $(this).find(".signo").text("−");
+
+      $(this).next().slideDown();
+    }
+  });
 
   // ----------------------------------------------------------
   // Bloque 5 · Borrar con efecto  (ejercicio 5)
   // ----------------------------------------------------------
-  // TODO: un solo on("click", ".btn-close", …) en #lista (delegación: vale también para los avisos nuevos)
-  //   - el aviso con $(this).closest(".aviso") y su id con .data("id")
-  //   - fuera del array con filter()
-  //   - .fadeOut(300, function () { … }) y, al terminar, $(this).remove() y actualizarContador()
-  //   - un console.log con el id borrado
+   $("#lista").on("click", ".btn-close", function () {
+
+    const aviso = $(this).closest(".aviso");
+
+    const id = aviso.data("id");
+
+    avisos = avisos.filter((a) => a.id !== id);
+
+    aviso.fadeOut(300, function () {
+
+      $(this).remove();
+
+      actualizarContador();
+    });
+
+    console.log("Aviso borrado:", id);
+  });
+
 });
