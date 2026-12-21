@@ -56,14 +56,18 @@ function pintarAvisos() {
 
 // El número de avisos en la etiqueta y el mensaje «No hay avisos» si no queda ninguno
 function actualizarContador() {
-  // TODO: cuenta los .aviso con .length y escríbelo en #total con .text()
-  // TODO: #sinAvisos lleva d-none si hay avisos: .toggleClass("d-none", condición)
+const total = $(".aviso").length;
+
+  $("#total").text(total);
+
+  $("#sinAvisos").toggleClass("d-none", total > 0);
 }
 
 // Todos los avisos, más claros
 function marcarTodosLeidos() {
-  // TODO: la clase opacity-50 a todos los .aviso, en una línea y sin forEach
-  // TODO: un console.log con cuántos avisos se han marcado
+ $(".aviso").addClass("opacity-50");
+
+  console.log("Marcados como leídos:", $(".aviso").length);
 }
 
 
@@ -78,15 +82,7 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 2 · Eventos  (ejercicio 2)
   // ----------------------------------------------------------
-  // TODO: un solo on("click") para los tres botones .tamano:
-  //   - a #lista se le quitan "small fs-5" y se le pone la clase del botón: $(this).data("clase")
-  //   - el botón pulsado, active; sus hermanos, sin active: .siblings()
-  //   - un console.log con el texto del botón
-
-  // TODO: on("input") en #buscar:
-  //   - el texto con $(this).val(), sin espacios y en minúsculas
-  //   - recorre los .aviso con .each() y muestra u oculta cada uno con .toggle(true/false),
-  //     según si su .text() incluye el texto buscado
+  
 
 
   // ----------------------------------------------------------
