@@ -1,71 +1,53 @@
 # Tarea 11 · Escribe menos: de JavaScript a jQuery
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Daniel Martinez Ferreras · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 11.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema11`.
-> 2. `vanilla.html` y `js/vanilla.js` funcionan ya: son la versión de referencia, con el JavaScript de siempre. **No se tocan.**
-> 3. Tu trabajo está en `js/app.js`, donde pone `TODO`: hacer lo mismo con jQuery. El bloque 0 viene hecho como modelo.
-> 4. En `app.js`, nada de `querySelector`, `addEventListener` ni `classList`. En los manejadores de jQuery, `function` y `$(this)`.
-> 5. Pon tu nombre en las dos páginas (navbar, título y pie) y ábrelas con Live Server.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
+En esta carpeta se encuentra la práctica del tablón de avisos realizada con JavaScript y jQuery. Para probarla, hay que abrir `index.html` (versión jQuery) o `vanilla.html` (versión JavaScript) con Live Server.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
-
-| Bloque | Qué hace | Líneas en JavaScript | Líneas en jQuery |
-|---|---|---|---|
-| 0 (modelo) | Pintar los avisos | [ ] | [ ] |
-| 1 | Contador y «Marcar todo como leído» | [ ] | [ ] |
-| 2 | Tamaño del texto y buscador | [ ] | [ ] |
-| 3 | Panel y formulario | [ ] | [ ] |
-| 4 | Preguntas frecuentes | [ ] | [ ] |
-| 5 | Borrar con efecto | [ ] | [ ] |
-| **Total** | | **[ ]** | **[ ]** |
-
-(Cuenta las líneas de código de cada bloque, sin las vacías ni los comentarios.)
 
 ## Capturas
 
 ### a) La página con jQuery
 
-<img src="capturas/a-pagina.png" alt="El tablón con jQuery recién cargado" width="600">
+![El tablón con jQuery recién cargado](capturas/a-pagina.png)
 
-[Tu nombre en la navbar, los avisos y el contador. ¿Se diferencia en algo de `vanilla.html`?]
+La página muestra el tablón de avisos, el contador y los controles. Visualmente es prácticamente igual que la versión realizada con JavaScript normal, ya que ambas utilizan la misma estructura HTML y los mismos estilos.
 
 ### b) jQuery en la consola
 
-<img src="capturas/b-consola.png" alt="La consola con jQuery.fn.jquery, $('.aviso') y document.querySelectorAll('.aviso')" width="600">
+![La consola con las selecciones](capturas/b-consola.png)
 
-[Con la consola abierta (F12) en `index.html`, escribe `jQuery.fn.jquery`, `$(".aviso")` y `document.querySelectorAll(".aviso")`. ¿Qué versión carga la página? ¿Qué devuelve cada selección y en qué se diferencian?]
+La página carga jQuery desde la versión indicada en el archivo HTML. `jQuery.fn.jquery` permite consultar la versión de jQuery. `$(".aviso")` devuelve una colección de elementos jQuery, mientras que `document.querySelectorAll(".aviso")` devuelve una NodeList de JavaScript con los elementos que tienen esa clase.
 
 ### c) Ejercicio 2: eventos
 
-<img src="capturas/c-eventos.png" alt="La lista con el texto grande y el buscador filtrando" width="600">
+![El tamaño del texto y el buscador](capturas/c-eventos.png)
 
-[Con A+ activo y una palabra en el buscador. ¿Cuántos `on()` has necesitado para los tres botones del tamaño? ¿Y cuántos `addEventListener` hay en `vanilla.js`?]
+Se ha probado el botón A+ para aumentar el tamaño del texto y el buscador para filtrar los avisos. En jQuery se utiliza `on()` para gestionar los eventos de los botones de tamaño, mientras que en JavaScript normal se utiliza `addEventListener()`.
 
 ### d) Ejercicio 3: el formulario
 
-<img src="capturas/d-formulario.png" alt="El panel del nuevo aviso abierto, con el error en el título vacío" width="600">
+![El formulario abierto con el error del título](capturas/d-formulario.png)
 
-[El panel abierto y el error al publicar con el título vacío. ¿Qué diferencia ves al abrir el panel en las dos páginas?]
+El panel permite añadir nuevos avisos. Si se intenta publicar sin escribir un título, el campo se marca como inválido y aparece el aviso correspondiente. En jQuery se utiliza `slideToggle()` para abrir y cerrar el panel, mientras que en JavaScript normal se modifica la clase `d-none`.
 
 ### e) Ejercicio 4: las preguntas frecuentes
 
-<img src="capturas/e-faq.png" alt="Las preguntas frecuentes con una abierta" width="600">
+![Una pregunta frecuente abierta](capturas/e-faq.png)
 
-[Una pregunta abierta. ¿Cómo sabe tu código si la pregunta pulsada estaba abierta?]
+Al pulsar una pregunta frecuente, se comprueba su estado mediante el atributo `aria-expanded`. Según ese estado, se muestra u oculta la respuesta correspondiente.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿en qué bloques se nota más jQuery y por qué? ¿Hay alguno en el que apenas ahorres líneas? ¿Qué ha cambiado al hacer los efectos?]
+Con esta práctica he aprendido a utilizar jQuery para realizar las mismas tareas que con JavaScript normal, pero con una sintaxis más sencilla y compacta.
 
-## Fuentes
+Donde más se nota la diferencia es al seleccionar elementos, gestionar eventos y modificar clases. También resulta cómodo utilizar métodos como `slideToggle()`, `slideDown()` y `fadeOut()` para realizar efectos de animación.
 
-- [Título de la página](https://enlace-a-la-fuente)
+En algunos bloques la diferencia de líneas no es tan grande, porque la lógica del programa sigue siendo la misma. Sin embargo, jQuery facilita la escritura del código y permite trabajar con los elementos del HTML de una forma más directa.
+
+La práctica me ha servido para comparar las dos formas de trabajar y entender mejor cómo funciona jQuery.
+
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+Se ha utilizado la IA como herramienta de apoyo para comprender las instrucciones de la práctica.
