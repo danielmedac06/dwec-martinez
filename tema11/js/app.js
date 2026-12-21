@@ -82,23 +82,81 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 2 · Eventos  (ejercicio 2)
   // ----------------------------------------------------------
-  
+   $(".tamano").on("click", function () {
+
+    const clase = $(this).data("clase");
+
+    $("#lista").removeClass("small fs-5");
+
+    if (clase !== "") {
+      $("#lista").addClass(clase);
+    }
+
+    $(this).addClass("active").siblings().removeClass("active");
+
+    console.log("Tamaño:", $(this).text());
+  });
+
+
+  $("#buscar").on("input", function () {
+
+    const texto = $(this).val().trim().toLowerCase();
+
+    $(".aviso").each(function () {
+
+      const coincide = $(this).text().toLowerCase().includes(texto);
+
+      $(this).toggle(coincide);
+    });
+  });
 
 
   // ----------------------------------------------------------
   // Bloque 3 · Formulario  (ejercicio 3)
   // ----------------------------------------------------------
-  // TODO: #abrirNuevo abre y cierra #panelNuevo con .slideToggle()
+   $("#abrirNuevo").on("click", function () {
 
-  // TODO: al escribir en #tituloAviso, se le quita is-invalid
+    $("#panelNuevo").slideToggle();
+  });
 
-  // TODO: on("submit") en #formAviso, como en vanilla.js:
-  //   - e.preventDefault()
-  //   - el título con .val().trim(); is-invalid con .toggleClass(…, titulo === ""); si está vacío, return
-  //   - el objeto del aviso (id: Date.now(), titulo, categoria y texto con .val())
-  //   - avisos.unshift(aviso), $("#lista").prepend(crearAviso(aviso)) y actualizarContador()
-  //   - this.reset() (this es el formulario) y cierra el panel con .slideUp()
-  //   - un console.log con el aviso publicado
+
+  $("#tituloAviso").on("input", function () {
+
+    $(this).removeClass("is-invalid");
+  });
+
+
+  $("#formAviso").on("submit", function (e) {
+
+    e.preventDefault();
+
+    const titulo = $("#tituloAviso").val().trim();
+
+    $("#tituloAviso").toggleClass("is-invalid", titulo === "");
+
+    if (titulo === "") {
+      return;
+    }
+
+    const aviso = {
+      id: Date.now(),
+      titulo: titulo,
+      categoria: $("#categoriaAviso").val(),
+      texto: $("#textoAviso").val().trim()
+    };
+
+    avisos.unshift(aviso);
+
+    $("#lista").prepend(crearAviso(aviso));
+
+    actualizarContador();
+
+    this.reset();
+
+    $("#panelNuevo").slideUp();
+
+    console.log("Aviso publicado:", aviso);
+  });
 
 
   // ----------------------------------------------------------
